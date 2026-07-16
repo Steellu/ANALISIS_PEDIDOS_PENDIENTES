@@ -72,3 +72,16 @@ def peso_por_fecha(df):
         .sum()
         .sort_values("fecha_entrega")
     )
+    
+def agregar_toneladas(df):
+    """
+    Agrega una columna en toneladas sin modificar la de kg.
+    """
+
+    resultado = df.copy()
+
+    resultado["peso_pendiente_t"] = (
+        resultado[COL_PESO_PENDIENTE] / 1000
+    )
+
+    return resultado
